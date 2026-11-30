@@ -16,7 +16,6 @@ class TreeResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'nickname' => $this->nickname,
             'level' => $this->level,
             'health' => $this->health,
             'progress' => $this->progress,
@@ -25,6 +24,7 @@ class TreeResource extends JsonResource
             'last_care_at' => $this->last_care_at?->toIso8601ZuluString(),
             'next_care_at' => $this->next_care_at?->toIso8601ZuluString(),
             'matured_at' => $this->matured_at?->toIso8601ZuluString(),
+            'harvested_at' => $this->harvested_at?->toIso8601ZuluString(),
             'tree_type' => $this->whenLoaded('treeType', fn () => [ // whenLoaded evita una consulta adicional cuando el controlador no ha cargado el tipo de forma anticipada
                 'id' => $this->treeType->id,
                 'name' => $this->treeType->name,
