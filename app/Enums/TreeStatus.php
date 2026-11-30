@@ -15,4 +15,10 @@ enum TreeStatus: string
     {
         return $this === self::Active;
     }
+
+    // Solo un árbol MATURE puede cosecharse
+    public function canBeHarvested(): bool
+    {
+        return $this === self::Mature;
+    }
 }
