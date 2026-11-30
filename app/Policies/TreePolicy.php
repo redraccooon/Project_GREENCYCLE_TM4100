@@ -21,6 +21,12 @@ class TreePolicy
         return $this->owns($user, $tree);
     }
 
+    // Solo el propietario puede cosechar; el estado MATURE se valida en el controlador (409)
+    public function harvest(User $user, Tree $tree): bool
+    {
+        return $this->owns($user, $tree);
+    }
+
     private function owns(User $user, Tree $tree): bool
     {
         return $user->id === $tree->user_id;
